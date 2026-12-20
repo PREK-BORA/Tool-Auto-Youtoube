@@ -1,0 +1,5 @@
+# BBK Studio - Current Installed Packages in .venv (Python 3.13.5)
+# Do NOT install new packages without explicit approval.
+playwright==1.66.1
+imageio-ffmpeg==0.8.2
+edge-tts==7.4.2

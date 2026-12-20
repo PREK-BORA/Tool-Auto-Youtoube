@@ -1,0 +1,47 @@
+{
+  "project_id": "sample_01_what_is_ai",
+  "title_en": "BBK Studio - Sample Video 01: What is Artificial Intelligence (AI)?",
+  "title_kh": "តើ AI (បញ្ញាសិប្បនិម្មិត) គឺជាអ្វី?",
+  "voice": "km-KH-PisethNeural",
+  "rate": "+0%",
+  "scene_pause_seconds": 0.6,
+  "output_dirs": {
+    "audio": "D:\\BBK-Studio-Data\\projects\\sample_01_what_is_ai\\audio",
+    "subtitles": "D:\\BBK-Studio-Data\\projects\\sample_01_what_is_ai\\subtitles",
+    "video_exports": "D:\\BBK-Studio-Data\\Video_Exports"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "key": "intro",
+      "title_en": "Introduction",
+      "title_kh": "ការណែនាំ៖ តើ AI គឺជាអ្វី?",
+      "audio_filename": "scene_01_intro.mp3",
+      "narration": "សួស្តីអ្នកទាំងអស់គ្នា! ស្វាគមន៍មកកាន់ BBK Studio។ តើអ្នកធ្លាប់ឆ្ងល់ទេថា AI ឬបញ្ញាសិប្បនិម្មិត ដែលគេនិយាយរាល់ថ្ងៃនោះ តាមពិតគឺជាអ្វី?"
+    },
+    {
+      "id": 2,
+      "key": "explanation",
+      "title_en": "Explanation",
+      "title_kh": "និយមន័យ៖ Artificial Intelligence",
+      "audio_filename": "scene_02_explanation.mp3",
+      "narration": "Artificial Intelligence ឬ AI គឺជាបច្ចេកវិទ្យាដែលបង្កើតឡើង ដើម្បីឱ្យកុំព្យូទ័រអាចរៀនសូត្រ វិភាគទិន្នន័យ និងដោះស្រាយបញ្ហាបាន ស្រដៀងនឹងខួរក្បាលរបស់មនុស្សដែរ។"
+    },
+    {
+      "id": 3,
+      "key": "examples",
+      "title_en": "Examples",
+      "title_kh": "ឧទាហរណ៍៖ AI ជួយការងារប្រចាំថ្ងៃ",
+      "audio_filename": "scene_03_examples.mp3",
+      "narration": "សព្វថ្ងៃនេះ AI កំពុងជួយមនុស្សក្នុងការងារជាច្រើន ដូចជាជួយសរសេរអត្ថបទ ជួយបកប្រែភាសាបានយ៉ាងរហ័ស និងជួយសិស្ស-និស្សិតក្នុងការស្រាវជ្រាវ និងរៀនជំនាញថ្មីៗ។"
+    },
+    {
+      "id": 4,
+      "key": "conclusion",
+      "title_en": "Conclusion",
+      "title_kh": "សន្និដ្ឋាន៖ ជំនួយការដ៏ឆ្លាតវៃ",
+      "audio_filename": "scene_04_conclusion.mp3",
+      "narration": "ដូច្នេះ AI មិនមែនមកជំនួសមនុស្សទេ ប៉ុន្តែវាជាជំនួយការដ៏ឆ្លាតវៃសម្រាប់ការសិក្សា។ កុំភ្លេចតាមដាន BBK Studio ដើម្បីរៀនចំណេះដឹងបច្ចេកវិទ្យាថ្មីៗបន្តទៀត!"
+    }
+  ]
+}

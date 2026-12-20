@@ -1,0 +1,48 @@
+# BBK Studio - .gitignore (Security & Storage Protection)
+
+# Secrets & Environment Variables (NEVER commit!)
+.env
+.env.*
+!.env.example
+secrets/
+*client_secret*.json
+*token*.json
+*.pem
+*.key
+
+# Python Virtual Environments & Cache
+.venv/
+.venv_voice/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Local Databases (stored on Drive D, also ignored here for safety)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Large Media, Renders & Models
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.mp3
+*.wav
+*.flac
+*.safetensors
+*.pth
+*.bin
+*.gguf
+
+# Logs & OS Files
+logs/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

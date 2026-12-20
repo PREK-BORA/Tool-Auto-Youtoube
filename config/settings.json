@@ -1,0 +1,50 @@
+{
+  "project_name": "BBK Studio AI Video Production System",
+  "version": "0.1.0-foundation",
+  "paths": {
+    "data_root": "D:\\BBK-Studio-Data",
+    "database_file": "D:\\BBK-Studio-Data\\database\\bbk_studio.db",
+    "projects_dir": "D:\\BBK-Studio-Data\\projects",
+    "video_exports_dir": "D:\\BBK-Studio-Data\\Video_Exports",
+    "voice_recordings_dir": "D:\\BBK-Studio-Data\\voice_recordings",
+    "generated_images_dir": "D:\\BBK-Studio-Data\\generated_images",
+    "music_licensed_dir": "D:\\BBK-Studio-Data\\music_licensed",
+    "models_dir": "D:\\BBK-Studio-Data\\models",
+    "logs_dir": "D:\\BBK-Studio-Data\\logs",
+    "backups_dir": "D:\\BBK-Studio-Data\\backups"
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9",
+    "codec": "libx264",
+    "pixel_format": "yuv420p",
+    "crf": 18,
+    "default_duration_minutes": [10, 15],
+    "browser_channel": "msedge"
+  },
+  "audio": {
+    "default_voice_engine": "edge_tts",
+    "edge_tts_voice": "km-KH-PisethNeural",
+    "edge_tts_rate": "+0%",
+    "scene_pause_seconds": 0.6,
+    "background_music_enabled": false,
+    "background_music_volume_db": -24
+  },
+  "hardware_safety": {
+    "ram_gb": 16,
+    "gpu_name": "NVIDIA GeForce RTX 2050",
+    "vram_gb": 4,
+    "sequential_processing_only": true,
+    "max_local_llm_params_b": 8
+  },
+  "human_approval": {
+    "require_topic_approval": true,
+    "require_script_approval": true,
+    "require_final_video_approval": true,
+    "require_publish_approval": true,
+    "youtube_default_privacy": "private",
+    "allow_auto_publish": false
+  }
+}

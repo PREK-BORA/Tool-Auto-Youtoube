@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <title>BBK Studio - 5s Stickman Animation Test</title>
+  <style>
+    @font-face {
+      font-family: "Noto Sans Khmer";
+      src: local("Noto Sans Khmer Regular"), local("Noto Sans Khmer"),
+           url("file:///C:/Windows/Fonts/NotoSansKhmer-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Noto Sans Khmer";
+      src: local("Noto Sans Khmer Bold"), local("Noto Sans Khmer"),
+           url("file:///C:/Windows/Fonts/NotoSansKhmer-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #FFFFFF;
+      font-family: "Noto Sans Khmer", "Noto Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    svg#canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+    }
+
+    /* Top Brand Badge */
+    #brand-badge {
+      position: absolute;
+      top: 48px;
+      left: 64px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 26px;
+      background: #FFFFFF;
+      border: 3px solid #111827;
+      border-radius: 999px;
+      box-shadow: 6px 6px 0px #2563EB;
+      will-change: transform, opacity;
+    }
+    .brand-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FACC15;
+      border: 3px solid #111827;
+    }
+    .brand-text {
+      font-family: "Noto Sans", "Segoe UI", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #111827;
+    }
+    .brand-tag {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2563EB;
+      padding-left: 10px;
+      border-left: 2px solid #E5E7EB;
+    }
+
+    /* Animated Title Block (Top-Right / Center-Right) */
+    #title-block {
+      position: absolute;
+      top: 138px;
+      right: 110px;
+      width: 820px;
+      text-align: left;
+      will-change: transform, opacity;
+    }
+    #title-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FACC15;
+      color: #111827;
+      font-family: "Noto Sans", "Segoe UI", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 2.5px solid #111827;
+      margin-bottom: 18px;
+      letter-spacing: 0.6px;
+    }
+    #title-kh {
+      font-family: "Noto Sans Khmer", sans-serif;
+      font-size: 74px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+    #title-sub {
+      font-family: "Noto Sans Khmer", sans-serif;
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #374151;
+    }
+    #title-underline-wrap {
+      margin-top: 10px;
+      height: 10px;
+      width: 460px;
+      overflow: hidden;
+    }
+    #title-underline {
+      height: 10px;
+      width: 100%;
+      background: linear-gradient(90deg, #2563EB 0%, #2563EB 72%, #FACC15 72%, #FACC15 100%);
+      border-radius: 999px;
+      transform-origin: left center;
+    }
+
+    /* Khmer Subtitle Container */
+    #subtitle-wrap {
+      position: absolute;
+      bottom: 44px;
+      left: 0;
+      width: 1920px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+    }
+    #subtitle-box {
+      max-width: 1520px;
+      padding: 18px 42px;
+      background: rgba(17, 24, 39, 0.92);
+      border-radius: 20px;
+      border-bottom: 5px solid #FACC15;
+      box-shadow: 0 12px 30px rgba(17, 24, 39, 0.18);
+      text-align: center;
+      will-change: transform, opacity;
+    }
+    #subtitle-text {
+      font-family: "Noto Sans Khmer", sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #FFFFFF;
+      letter-spacing: 0.2px;
+    }
+
+    /* Top thin timeline progress bar */
+    #progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1920px;
+      height: 8px;
+      background: #EFF6FF;
+    }
+    #progress-fill {
+      height: 8px;
+      width: 0%;
+      background: #2563EB;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="progress-track"><div id="progress-fill"></div></div>
+
+    <svg id="canvas" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="dot-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+          <circle cx="24" cy="24" r="2" fill="#E5E7EB" />
+        </pattern>
+        <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#111827" flood-opacity="0.08" />
+        </filter>
+      </defs>
+
+      <!-- Subtle Minimalist Studio Dot Grid Background -->
+      <rect x="0" y="0" width="1920" height="1080" fill="#FFFFFF" />
+      <rect id="bg-grid" x="0" y="0" width="1920" height="1080" fill="url(#dot-grid)" opacity="0.55" />
+
+      <!-- Soft Animated Accent Shapes in Background -->
+      <circle id="bg-ring-1" cx="1440" cy="640" r="245" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="3" stroke-dasharray="14 12" />
+      <circle id="bg-ring-2" cx="470" cy="540" r="280" fill="#FEFCE8" opacity="0.55" />
+      <circle id="bg-accent-dot-1" cx="960" cy="210" r="14" fill="#FACC15" />
+      <circle id="bg-accent-dot-2" cx="1760" cy="430" r="10" fill="#2563EB" />
+      <rect id="bg-accent-sq" x="120" y="310" width="22" height="22" rx="5" fill="#2563EB" opacity="0.22" />
+
+      <!-- Ground / Desk Floor Line -->
+      <line x1="120" y1="860" x2="1800" y2="860" stroke="#111827" stroke-width="5" stroke-linecap="round" />
+
+      <!-- ================= LEFT SIDE: STICKMAN AT DESK ================= -->
+      <g id="character-scene">
+        <!-- Office Chair -->
+        <g id="chair" stroke="#111827" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Backrest -->
+          <path d="M 275 565 L 275 725 Q 275 745 298 745 L 405 745" stroke="#374151" stroke-width="9" />
+          <rect x="255" y="555" width="28" height="115" rx="14" fill="#2563EB" stroke="#111827" stroke-width="5" />
+          <!-- Chair Stand & Wheels -->
+          <line x1="340" y1="745" x2="340" y2="842" stroke="#374151" stroke-width="8" />
+          <path d="M 285 842 L 395 842" stroke="#374151" stroke-width="8" />
+          <circle cx="290" cy="852" r="7" fill="#111827" />
+          <circle cx="390" cy="852" r="7" fill="#111827" />
+        </g>
+
+        <!-- Stickman Character (Articulated Parts!) -->
+        <g id="stickman" stroke="#111827" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Back Leg -->
+          <path d="M 355 715 L 455 725 L 478 852" stroke-width="11" />
+          <line x1="478" y1="852" x2="508" y2="852" stroke-width="11" />
+
+          <!-- Front Leg -->
+          <path d="M 345 715 L 435 732 L 450 852" stroke-width="11" />
+          <line x1="450" y1="852" x2="482" y2="852" stroke-width="11" />
+
+          <!-- Upper Body Group (breathing & leaning) -->
+          <g id="stickman-upper">
+            <!-- Torso -->
+            <path id="torso-path" d="M 350 715 Q 362 630 374 552" stroke-width="12" />
+            <!-- Stylish Blue Tie / Accent Scarf -->
+            <path d="M 372 562 L 386 615 L 372 632 L 358 615 Z" fill="#2563EB" stroke="#111827" stroke-width="4" />
+
+            <!-- Back Arm (Left Arm) -->
+            <path id="arm-left" d="M 374 585 L 448 640 L 520 658" stroke-width="10" />
+            <circle id="hand-left" cx="520" cy="658" r="8" fill="#111827" stroke="none" />
+
+            <!-- Head Group (pivots at neck) -->
+            <g id="stickman-head">
+              <!-- Head Circle -->
+              <circle cx="380" cy="482" r="56" fill="#FFFFFF" stroke="#111827" stroke-width="10" />
+              <!-- Subtle Blue Hair Swirl / Character Signature -->
+              <path d="M 346 435 Q 378 408 415 430" stroke="#2563EB" stroke-width="7" fill="none" />
+              <!-- Eyes -->
+              <ellipse id="eye-left" cx="394" cy="476" rx="5.5" ry="7" fill="#111827" stroke="none" />
+              <ellipse id="eye-right" cx="418" cy="476" rx="5.5" ry="7" fill="#111827" stroke="none" />
+              <!-- Expressive Eyebrows -->
+              <path id="brow-left" d="M 385 458 Q 394 452 403 458" stroke="#111827" stroke-width="4.5" />
+              <path id="brow-right" d="M 410 456 Q 419 448 428 455" stroke="#111827" stroke-width="4.5" />
+              <!-- Mouth -->
+              <path id="mouth" d="M 393 506 Q 408 515 422 505" stroke="#111827" stroke-width="5" />
+            </g>
+
+            <!-- Front Arm (Right Arm - animates typing -> thinking -> pointing!) -->
+            <path id="arm-right" d="M 372 588 L 432 652 L 506 660" stroke-width="11" />
+            <circle id="hand-right" cx="506" cy="660" r="9" fill="#111827" stroke="none" />
+          </g>
+        </g>
+
+        <!-- Modern Desk & Animated Laptop -->
+        <g id="desk-group">
+          <!-- Desk Top -->
+          <rect x="460" y="672" width="380" height="22" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="7" filter="url(#soft-shadow)" />
+          <!-- Desk Legs -->
+          <line x1="495" y1="694" x2="495" y2="858" stroke="#111827" stroke-width="9" stroke-linecap="round" />
+          <line x1="805" y1="694" x2="805" y2="858" stroke="#111827" stroke-width="9" stroke-linecap="round" />
+
+          <!-- Coffee Mug with Yellow Accent -->
+          <g id="coffee-mug">
+            <rect x="735" y="624" width="38" height="46" rx="6" fill="#FACC15" stroke="#111827" stroke-width="5" />
+            <path d="M 773 634 Q 790 634 790 647 Q 790 660 773 660" fill="none" stroke="#111827" stroke-width="5" />
+            <path id="steam-1" d="M 747 616 Q 742 604 750 594" fill="none" stroke="#9CA3AF" stroke-width="3.5" stroke-linecap="round" />
+            <path id="steam-2" d="M 761 614 Q 766 602 758 592" fill="none" stroke="#9CA3AF" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Laptop -->
+          <g id="laptop">
+            <!-- Base -->
+            <path d="M 515 670 L 665 670 L 678 656 L 526 656 Z" fill="#E5E7EB" stroke="#111827" stroke-width="6" stroke-linejoin="round" />
+            <!-- Screen Back/Frame -->
+            <path d="M 656 656 L 688 548 L 570 548 L 542 656 Z" fill="#111827" stroke="#111827" stroke-width="6" stroke-linejoin="round" />
+            <!-- Glowing Blue Screen -->
+            <path d="M 648 646 L 674 558 L 578 558 L 555 646 Z" fill="#2563EB" />
+            <!-- Animated Code/UI Lines on Screen -->
+            <line id="code-1" x1="582" y1="578" x2="646" y2="578" stroke="#FACC15" stroke-width="5" stroke-linecap="round" />
+            <line id="code-2" x1="576" y1="598" x2="626" y2="598" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            <line id="code-3" x1="570" y1="618" x2="640" y2="618" stroke="#BFDBFE" stroke-width="5" stroke-linecap="round" />
+            <!-- Subtle Glow Beam from Laptop -->
+            <polygon id="screen-glow" points="570,548 542,656 440,595 455,495" fill="#2563EB" opacity="0.06" />
+          </g>
+        </g>
+
+        <!-- Animated Thought Bubble with Yellow Question Mark -->
+        <g id="thought-bubble">
+          <circle id="tb-dot-1" cx="468" cy="408" r="10" fill="#FFFFFF" stroke="#111827" stroke-width="5" />
+          <circle id="tb-dot-2" cx="502" cy="368" r="16" fill="#FFFFFF" stroke="#111827" stroke-width="5" />
+          <g id="tb-main" filter="url(#soft-shadow)">
+            <rect x="528" y="218" width="166" height="132" rx="66" fill="#FACC15" stroke="#111827" stroke-width="7" />
+            <text x="611" y="310" text-anchor="middle" font-family="Noto Sans, Segoe UI, sans-serif" font-size="82" font-weight="900" fill="#111827">?</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- ================= RIGHT SIDE: ANIMATED AI MOTION GRAPHIC ================= -->
+      <g id="ai-graphic-card" transform="translate(1440, 640)">
+        <!-- Rotating Outer Dashed Tech Ring -->
+        <g id="ai-outer-ring">
+          <circle cx="0" cy="0" r="185" fill="none" stroke="#2563EB" stroke-width="5" stroke-dasharray="28 18" stroke-linecap="round" />
+          <circle cx="185" cy="0" r="12" fill="#FACC15" stroke="#111827" stroke-width="4" />
+          <circle cx="-185" cy="0" r="10" fill="#2563EB" stroke="#111827" stroke-width="4" />
+          <circle cx="0" cy="-185" r="11" fill="#FFFFFF" stroke="#2563EB" stroke-width="5" />
+        </g>
+
+        <!-- Counter-Rotating Inner Ring -->
+        <g id="ai-inner-ring">
+          <circle cx="0" cy="0" r="136" fill="#FFFFFF" stroke="#111827" stroke-width="6" filter="url(#soft-shadow)" />
+          <circle cx="0" cy="0" r="118" fill="none" stroke="#FACC15" stroke-width="4" stroke-dasharray="12 10" />
+        </g>
+
+        <!-- Neural Network Connections inside AI Core -->
+        <g id="neural-net">
+          <line x1="-62" y1="-44" x2="0" y2="0" stroke="#2563EB" stroke-width="4.5" />
+          <line x1="62" y1="-44" x2="0" y2="0" stroke="#2563EB" stroke-width="4.5" />
+          <line x1="-66" y1="42" x2="0" y2="0" stroke="#2563EB" stroke-width="4.5" />
+          <line x1="66" y1="42" x2="0" y2="0" stroke="#2563EB" stroke-width="4.5" />
+          <line x1="-62" y1="-44" x2="62" y2="-44" stroke="#93C5FD" stroke-width="3" />
+          <line x1="-66" y1="42" x2="66" y2="42" stroke="#93C5FD" stroke-width="3" />
+
+          <!-- Moving Data Pulses -->
+          <circle id="pulse-1" cx="0" cy="0" r="7" fill="#FACC15" stroke="#111827" stroke-width="2.5" />
+          <circle id="pulse-2" cx="0" cy="0" r="7" fill="#FACC15" stroke="#111827" stroke-width="2.5" />
+
+          <!-- Outer Neural Nodes -->
+          <circle id="node-1" cx="-62" cy="-44" r="13" fill="#FFFFFF" stroke="#111827" stroke-width="5" />
+          <circle id="node-2" cx="62" cy="-44" r="13" fill="#FFFFFF" stroke="#111827" stroke-width="5" />
+          <circle id="node-3" cx="-66" cy="42" r="13" fill="#FFFFFF" stroke="#111827" stroke-width="5" />
+          <circle id="node-4" cx="66" cy="42" r="13" fill="#FFFFFF" stroke="#111827" stroke-width="5" />
+
+          <!-- Center AI Chip Badge -->
+          <g id="ai-center-chip">
+            <rect x="-44" y="-36" width="88" height="72" rx="18" fill="#2563EB" stroke="#111827" stroke-width="6" />
+            <text x="0" y="14" text-anchor="middle" font-family="Noto Sans, Segoe UI, sans-serif" font-size="40" font-weight="900" fill="#FFFFFF">AI</text>
+          </g>
+        </g>
+
+        <!-- Floating Mini Feature Tags popping around AI Core -->
+        <g id="tag-learn" transform="translate(-225, -135)">
+          <rect x="-76" y="-26" width="152" height="52" rx="26" fill="#FFFFFF" stroke="#111827" stroke-width="4.5" filter="url(#soft-shadow)" />
+          <circle cx="-50" cy="0" r="9" fill="#2563EB" />
+          <text x="10" y="10" text-anchor="middle" font-family="Noto Sans Khmer, sans-serif" font-size="24" font-weight="700" fill="#111827">រៀនសូត្រ</text>
+        </g>
+
+        <g id="tag-smart" transform="translate(215, 130)">
+          <rect x="-82" y="-26" width="164" height="52" rx="26" fill="#FACC15" stroke="#111827" stroke-width="4.5" filter="url(#soft-shadow)" />
+          <text x="0" y="10" text-anchor="middle" font-family="Noto Sans Khmer, sans-serif" font-size="24" font-weight="700" fill="#111827">ឆ្លាតវៃ</text>
+        </g>
+      </g>
+
+      <!-- Animated Connecting Energy Curve from Laptop to AI Core -->
+      <path id="connect-curve" d="M 685 570 C 880 490, 1020 710, 1225 645"
+            fill="none" stroke="#2563EB" stroke-width="5" stroke-dasharray="14 14" stroke-linecap="round" />
+      <circle id="connect-spark" cx="685" cy="570" r="10" fill="#FACC15" stroke="#111827" stroke-width="3.5" />
+    </svg>
+
+    <!-- Brand Badge -->
+    <div id="brand-badge">
+      <div class="brand-dot"></div>
+      <div class="brand-text">BBK STUDIO</div>
+      <div class="brand-tag">តេស្ត 5s</div>
+    </div>
+
+    <!-- Animated Khmer Title Block -->
+    <div id="title-block">
+      <div id="title-pill">ARTIFICIAL INTELLIGENCE</div>
+      <div id="title-kh">តើ AI គឺជាអ្វី?</div>
+      <div id="title-sub">បញ្ញាសិប្បនិម្មិត • ការយល់ដឹងមូលដ្ឋានសម្រាប់សិស្ស-និស្សិត</div>
+      <div id="title-underline-wrap">
+        <div id="title-underline"></div>
+      </div>
+    </div>
+
+    <!-- Synchronized Khmer Subtitle Bar -->
+    <div id="subtitle-wrap">
+      <div id="subtitle-box">
+        <div id="subtitle-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DURATION = 5.0;
+
+    // Exact subtitle cues aligned with first 5 seconds of scene_01_intro.mp3
+    const SUBTITLES = [
+      { start: 0.138, end: 4.100, text: "សួស្តីអ្នកទាំងអស់គ្នា! ស្វាគមន៍មកកាន់ BBK Studio។" },
+      { start: 4.175, end: 5.000, text: "តើអ្នកធ្លាប់ឆ្ងល់ទេថា AI ឬបញ្ញាសិប្បនិម្មិត គឺជាអ្វី?" }
+    ];
+
+    function clamp(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, v));
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function easeOutCubic(x) {
+      x = clamp(x, 0, 1);
+      return 1 - Math.pow(1 - x, 3);
+    }
+
+    function easeOutBack(x) {
+      x = clamp(x, 0, 1);
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    }
+
+    function easeInOutSine(x) {
+      x = clamp(x, 0, 1);
+      return -(Math.cos(Math.PI * x) - 1) / 2;
+    }
+
+    function cubicBezierPoint(t, p0, p1, p2, p3) {
+      const u = 1 - t;
+      const tt = t * t;
+      const uu = u * u;
+      const uuu = uu * u;
+      const ttt = tt * t;
+      return {
+        x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
+        y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y
+      };
+    }
+
+    window.renderFrame = function (t) {
+      const progress = clamp(t / DURATION, 0, 1);
+
+      // 1. Progress bar
+      document.getElementById("progress-fill").style.width = `${(progress * 100).toFixed(3)}%`;
+
+      // 2. Brand Badge entrance (0.0s -> 0.55s)
+      const badgeP = easeOutBack(t / 0.55);
+      const brandBadge = document.getElementById("brand-badge");
+      brandBadge.style.opacity = clamp(t / 0.35, 0, 1).toFixed(3);
+      brandBadge.style.transform = `translateY(${lerp(-40, 0, badgeP).toFixed(2)}px) scale(${lerp(0.88, 1.0, badgeP).toFixed(3)})`;
+
+      // 3. Title Block entrance (0.2s -> 0.9s) + underline draw (0.55s -> 1.3s)
+      const titleP = easeOutCubic((t - 0.18) / 0.65);
+      const titleBlock = document.getElementById("title-block");
+      titleBlock.style.opacity = titleP.toFixed(3);
+      titleBlock.style.transform = `translateX(${lerp(60, 0, titleP).toFixed(2)}px)`;
+
+      const ulP = easeOutCubic((t - 0.5) / 0.75);
+      document.getElementById("title-underline").style.transform = `scaleX(${ulP.toFixed(3)})`;
+
+      // 4. Subtle Background Motion
+      const bgRing1 = document.getElementById("bg-ring-1");
+      bgRing1.setAttribute("transform", `rotate(${(t * 14).toFixed(2)} 1440 640)`);
+      const bgSq = document.getElementById("bg-accent-sq");
+      bgSq.setAttribute("transform", `rotate(${(t * 45).toFixed(2)} 131 321) translate(0, ${(Math.sin(t * 2.4) * 8).toFixed(2)})`);
+      document.getElementById("bg-accent-dot-1").setAttribute("cy", (210 + Math.sin(t * 2.8) * 10).toFixed(2));
+      document.getElementById("bg-accent-dot-2").setAttribute("cy", (430 + Math.cos(t * 2.2) * 12).toFixed(2));
+
+      // 5. Stickman Scene Entrance & Articulated Animation
+      const charEntrance = easeOutCubic(t / 0.5);
+      document.getElementById("character-scene").setAttribute(
+        "transform",
+        `translate(${lerp(-60, 0, charEntrance).toFixed(2)}, 0)`
+      );
+      document.getElementById("character-scene").setAttribute("opacity", charEntrance.toFixed(3));
+
+      // Breathing / torso lean
+      const breatheY = Math.sin(t * 3.1) * 3.2;
+      document.getElementById("stickman-upper").setAttribute("transform", `translate(0, ${breatheY.toFixed(2)})`);
+
+      // Head curiosity tilt (tilts thoughtfully when ? pops up around 1.8s-3.6s)
+      const thinkPhase = easeInOutSine((t - 1.7) / 0.6) - easeInOutSine((t - 3.6) / 0.6);
+      const headAngle = Math.sin(t * 2.1) * 3.0 - thinkPhase * 10.5;
+      document.getElementById("stickman-head").setAttribute("transform", `rotate(${headAngle.toFixed(2)} 380 538)`);
+
+      // Natural eye blinking at t=1.45s and t=3.85s
+      const blink1 = Math.abs(t - 1.45) < 0.09 ? Math.cos(((t - 1.45) / 0.09) * (Math.PI / 2)) : 0;
+      const blink2 = Math.abs(t - 3.85) < 0.09 ? Math.cos(((t - 3.85) / 0.09) * (Math.PI / 2)) : 0;
+      const eyeRy = Math.max(1.0, 7.0 * (1 - Math.max(blink1, blink2)));
+      document.getElementById("eye-left").setAttribute("ry", eyeRy.toFixed(2));
+      document.getElementById("eye-right").setAttribute("ry", eyeRy.toFixed(2));
+
+      // Mouth subtly speaks/animates during narration
+      const mouthOpen = 508 + Math.abs(Math.sin(t * 11.5)) * 8;
+      document.getElementById("mouth").setAttribute("d", `M 393 505 Q 408 ${mouthOpen.toFixed(1)} 422 504`);
+
+      // Left arm typing smoothly on laptop
+      const typeL = Math.sin(t * 16.0) * 6;
+      const lHandX = 520 + Math.cos(t * 8.0) * 4;
+      const lHandY = 655 + typeL;
+      document.getElementById("arm-left").setAttribute("d", `M 374 585 L 448 ${(636 + typeL * 0.4).toFixed(1)} L ${lHandX.toFixed(1)} ${lHandY.toFixed(1)}`);
+      document.getElementById("hand-left").setAttribute("cx", lHandX.toFixed(1));
+      document.getElementById("hand-left").setAttribute("cy", lHandY.toFixed(1));
+
+      // Right arm 3-phase choreography:
+      // Phase 1 (0.0-1.9s): Typing on laptop
+      // Phase 2 (1.9-3.4s): Raises hand to chin thinking
+      // Phase 3 (3.4-5.0s): Gestures open toward the AI Graphic!
+      let rElbowX, rElbowY, rHandX, rHandY;
+      if (t < 1.9) {
+        const typeR = Math.cos(t * 16.0) * 7;
+        rElbowX = 434;
+        rElbowY = 648 + typeR * 0.4;
+        rHandX = 506;
+        rHandY = 656 + typeR;
+      } else if (t < 3.4) {
+        const p = easeInOutSine((t - 1.9) / 0.55);
+        rElbowX = lerp(434, 442, p);
+        rElbowY = lerp(648, 610, p);
+        rHandX = lerp(506, 412, p);
+        rHandY = lerp(656, 534, p) + Math.sin(t * 4) * 2.5 * p;
+      } else {
+        const p = easeOutBack((t - 3.4) / 0.65);
+        rElbowX = lerp(442, 468, p);
+        rElbowY = lerp(610, 588, p);
+        rHandX = lerp(412, 545, p);
+        rHandY = lerp(534, 548, p) + Math.sin(t * 5) * 4;
+      }
+      document.getElementById("arm-right").setAttribute("d", `M 372 588 L ${rElbowX.toFixed(1)} ${rElbowY.toFixed(1)} L ${rHandX.toFixed(1)} ${rHandY.toFixed(1)}`);
+      document.getElementById("hand-right").setAttribute("cx", rHandX.toFixed(1));
+      document.getElementById("hand-right").setAttribute("cy", rHandY.toFixed(1));
+
+      // Coffee steam gently drifting up
+      document.getElementById("steam-1").setAttribute("transform", `translate(${(Math.sin(t * 3) * 3).toFixed(1)}, ${(-((t * 14) % 16)).toFixed(1)})`);
+      document.getElementById("steam-1").setAttribute("opacity", (1 - ((t * 14) % 16) / 16).toFixed(2));
+      document.getElementById("steam-2").setAttribute("transform", `translate(${(Math.cos(t * 3) * 3).toFixed(1)}, ${(-(((t + 0.5) * 14) % 16)).toFixed(1)})`);
+      document.getElementById("steam-2").setAttribute("opacity", (1 - (((t + 0.5) * 14) % 16) / 16).toFixed(2));
+
+      // Laptop code lines pulsing/typing
+      const c1 = 595 + ((t * 45) % 52);
+      const c2 = 590 + (((t + 0.4) * 38) % 44);
+      const c3 = 588 + (((t + 0.8) * 42) % 52);
+      document.getElementById("code-1").setAttribute("x2", c1.toFixed(1));
+      document.getElementById("code-2").setAttribute("x2", c2.toFixed(1));
+      document.getElementById("code-3").setAttribute("x2", c3.toFixed(1));
+      document.getElementById("screen-glow").setAttribute("opacity", (0.05 + 0.03 * Math.sin(t * 6)).toFixed(3));
+
+      // 6. Thought Bubble pop-in (1.0s -> 1.8s) + gentle float
+      const d1 = easeOutBack((t - 0.95) / 0.32);
+      const d2 = easeOutBack((t - 1.12) / 0.35);
+      const tb = easeOutBack((t - 1.30) / 0.48);
+      document.getElementById("tb-dot-1").setAttribute("opacity", clamp((t - 0.95) / 0.2, 0, 1).toFixed(3));
+      document.getElementById("tb-dot-1").setAttribute("transform", `translate(468,408) scale(${Math.max(0.01, d1).toFixed(3)}) translate(-468,-408)`);
+      document.getElementById("tb-dot-2").setAttribute("opacity", clamp((t - 1.12) / 0.2, 0, 1).toFixed(3));
+      document.getElementById("tb-dot-2").setAttribute("transform", `translate(502,368) scale(${Math.max(0.01, d2).toFixed(3)}) translate(-502,-368)`);
+      const tbFloatY = Math.sin(t * 3.4) * 7;
+      document.getElementById("tb-main").setAttribute("opacity", clamp((t - 1.30) / 0.22, 0, 1).toFixed(3));
+      document.getElementById("tb-main").setAttribute(
+        "transform",
+        `translate(611, ${(284 + tbFloatY).toFixed(2)}) scale(${Math.max(0.01, tb).toFixed(3)}) translate(-611, -284)`
+      );
+
+      // 7. Right-Side Animated AI Core Graphic (pop-in at 0.6s, continuous neural animation!)
+      const aiScale = easeOutBack((t - 0.55) / 0.7);
+      const aiOpacity = clamp((t - 0.55) / 0.35, 0, 1);
+      const aiCard = document.getElementById("ai-graphic-card");
+      aiCard.setAttribute("opacity", aiOpacity.toFixed(3));
+      aiCard.setAttribute("transform", `translate(1440, ${(640 + Math.sin(t * 2.2) * 8).toFixed(2)}) scale(${Math.max(0.01, aiScale).toFixed(3)})`);
+
+      document.getElementById("ai-outer-ring").setAttribute("transform", `rotate(${(t * 34).toFixed(2)})`);
+      document.getElementById("ai-inner-ring").setAttribute("transform", `rotate(${(-t * 22).toFixed(2)})`);
+
+      // AI Center Chip soft pulse
+      const chipScale = 1 + Math.sin(t * 4.5) * 0.045;
+      document.getElementById("ai-center-chip").setAttribute("transform", `scale(${chipScale.toFixed(3)})`);
+
+      // Neural network traveling pulses
+      const p1 = (t * 0.95) % 1;
+      const p2 = (t * 0.95 + 0.5) % 1;
+      document.getElementById("pulse-1").setAttribute("cx", lerp(-62, 0, p1).toFixed(2));
+      document.getElementById("pulse-1").setAttribute("cy", lerp(-44, 0, p1).toFixed(2));
+      document.getElementById("pulse-2").setAttribute("cx", lerp(66, 0, p2).toFixed(2));
+      document.getElementById("pulse-2").setAttribute("cy", lerp(42, 0, p2).toFixed(2));
+
+      // Floating Khmer feature tags popping around AI Core
+      const tag1P = easeOutBack((t - 1.9) / 0.55);
+      document.getElementById("tag-learn").setAttribute("opacity", clamp((t - 1.9) / 0.25, 0, 1).toFixed(3));
+      document.getElementById("tag-learn").setAttribute("transform", `translate(-225, ${(-135 + Math.sin(t * 3.0) * 6).toFixed(2)}) scale(${Math.max(0.01, tag1P).toFixed(3)})`);
+
+      const tag2P = easeOutBack((t - 2.45) / 0.55);
+      document.getElementById("tag-smart").setAttribute("opacity", clamp((t - 2.45) / 0.25, 0, 1).toFixed(3));
+      document.getElementById("tag-smart").setAttribute("transform", `translate(215, ${(130 + Math.cos(t * 3.0) * 6).toFixed(2)}) scale(${Math.max(0.01, tag2P).toFixed(3)})`);
+
+      // 8. Connecting Energy Curve + Moving Spark (laptop -> AI brain)
+      const curveP = easeOutCubic((t - 0.9) / 0.7);
+      const curveEl = document.getElementById("connect-curve");
+      curveEl.setAttribute("opacity", (curveP * 0.75).toFixed(3));
+      curveEl.setAttribute("stroke-dashoffset", (-t * 75).toFixed(1));
+
+      const sparkT = (t * 0.55) % 1;
+      const sp = cubicBezierPoint(
+        sparkT,
+        { x: 685, y: 570 },
+        { x: 880, y: 490 },
+        { x: 1020, y: 710 },
+        { x: 1225, y: 645 }
+      );
+      const sparkEl = document.getElementById("connect-spark");
+      sparkEl.setAttribute("opacity", curveP.toFixed(3));
+      sparkEl.setAttribute("cx", sp.x.toFixed(2));
+      sparkEl.setAttribute("cy", sp.y.toFixed(2));
+
+      // 9. Khmer Subtitle Synchronization
+      const activeSub = SUBTITLES.find((s) => t >= s.start && t <= s.end);
+      const subBox = document.getElementById("subtitle-box");
+      const subText = document.getElementById("subtitle-text");
+      if (activeSub) {
+        const subIn = easeOutCubic((t - activeSub.start) / 0.18);
+        subText.textContent = activeSub.text;
+        subBox.style.opacity = subIn.toFixed(3);
+        subBox.style.transform = `translateY(${lerp(12, 0, subIn).toFixed(2)}px)`;
+      } else {
+        subBox.style.opacity = "0";
+      }
+    };
+
+    // Render initial frame immediately
+    window.renderFrame(0);
+  </script>
+</body>
+</html>

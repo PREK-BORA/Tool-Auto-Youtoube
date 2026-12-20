@@ -1,0 +1,33 @@
+{
+  "channel_name": "BBK Studio",
+  "language": "km",
+  "target_audience": "Cambodian youth, high-school and university students",
+  "visual_style": "Minimalist educational stickman animation + clean modern motion graphics",
+  "colors": {
+    "background": "#FFFFFF",
+    "ink_primary": "#111827",
+    "ink_secondary": "#374151",
+    "accent_blue": "#2563EB",
+    "accent_blue_soft": "#EFF6FF",
+    "accent_yellow": "#FACC15",
+    "accent_yellow_soft": "#FEFCE8",
+    "border_subtle": "#E5E7EB",
+    "subtitle_bg": "rgba(17, 24, 39, 0.92)",
+    "subtitle_text": "#FFFFFF"
+  },
+  "typography": {
+    "khmer_font_family": "Noto Sans Khmer",
+    "khmer_font_regular": "C:\\Windows\\Fonts\\NotoSansKhmer-Regular.ttf",
+    "khmer_font_bold": "C:\\Windows\\Fonts\\NotoSansKhmer-Bold.ttf",
+    "latin_font_family": "Noto Sans",
+    "subtitle_font_size_px": 40,
+    "title_font_size_px": 74
+  },
+  "stickman_rules": {
+    "stroke_color": "#111827",
+    "head_fill": "#FFFFFF",
+    "signature_accent": "blue_hair_swirl_and_tie",
+    "background_must_be_clean_white": true,
+    "avoid_copyrighted_characters": true
+  }
+}
